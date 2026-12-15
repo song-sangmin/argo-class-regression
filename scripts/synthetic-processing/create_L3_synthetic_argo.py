@@ -5,7 +5,7 @@ L3 files (create_L3_gridded_*.py) so fit_argo_clustering.py and the P1/P2 script
     1. Read the merged synthetic floats (fnum x profnum x nVertLevels). Each fnum is the WMO of
        the real float it follows: bgc = fnums that are SOCCOM floats in the real P1 bgc file,
        core = fnums in the real P1 core file that are not bgc. Other fnums are dropped.
-       ([files] syn_merged, real_P1_soccom, real_P1_core in configs/synthetic_CRUSOE.toml)
+       ([files] syn_merged, real_P1_soccom, real_P1_core in configs/synthetic_PRIMS.toml)
     2. Surface (per profile) values from the model: wind stress = hypot(zonal, meridional) and
        wind speed from stress (argoclare oceantools.wind_speed(), solved for all profiles at
        once); pCO2surface == 0 marks missing pco2_ocean, pco2_atmos, delta_pco2 and
@@ -24,8 +24,8 @@ Writes [files] L3_data and L3_index for core and bgc, like the real L3 files:
         time and position
 
 Usage:
-    python create_L3_synthetic_argo.py --config ../../configs/synthetic_CRUSOE.toml
-    python create_L3_synthetic_argo.py --config ../../configs/synthetic_CRUSOE.toml --max-floats 20 --out-dir /tmp/test/
+    python create_L3_synthetic_argo.py --config ../../configs/synthetic_PRIMS.toml
+    python create_L3_synthetic_argo.py --config ../../configs/synthetic_PRIMS.toml --max-floats 20 --out-dir /tmp/test/
 """
 
 import os

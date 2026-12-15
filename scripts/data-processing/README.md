@@ -11,8 +11,8 @@ in `../clustering/README.md`.
 | Configs | |
 |---|---|
 | `configs/example.toml` | Small example: Drake Passage, 2018–2022, ERDDAP, core + BGC floats; bathymetry from `pixi run get-example-data`. Outputs go to `x_data/example_drake/`. |
-| `configs/southernOcean_CRUSOE.toml` | The CRUSOE dataset: points at the files currently in use (SOCCOM + SOCAT training data). |
-| `configs/synthetic_CRUSOE.toml` | The CRUSOE synthetic (E3SM) run (`../synthetic-processing/`). |
+| `configs/southernOcean_PRIMS.toml` | The PRIMS dataset: points at the files currently in use (SOCCOM + SOCAT training data). |
+| `configs/synthetic_PRIMS.toml` | The PRIMS synthetic (E3SM) run (`../synthetic-processing/`). |
 
 To start a new run, copy `example.toml`, give it a new `[run] name`, and point the external inputs
 in `[files]` (bathymetry, ERA5, CMEMS ADT, NSIDC sea ice, NOAA MBL; optionally SOCAT and SOCCOM) at
@@ -35,7 +35,7 @@ for `delta_pco2`. `create_mbl_co2_dataset.py` is only needed when the MBL CO2 is
 | L2 SOCAT (optional) | `create_L2_resampled_masked_socat.py` | `socat_L2` |
 | P1 SOCAT (optional) | `create_P1_socat_features.py` | `P1_socat` |
 
-The CRUSOE run uses the SOCCOM surface averages (`P1_soccom`) for its BGC training data, so it
+The PRIMS run uses the SOCCOM surface averages (`P1_soccom`) for its BGC training data, so it
 does not run `create_P1_float_features.py --datasets bgc`.
 
 Each run has a folder, `<data_root>/<name>/` (or `[run] run_dir`), holding:
@@ -50,7 +50,7 @@ Existing outputs are never replaced without `--overwrite`. For quick tests, use 
 the subset flags (`--floats`, `--max-profiles`, `--max-samples`, `--max-cruises`) and
 `--out-dir /tmp/test/`.
 
-Example: `python create_L2_resampled_masked_socat.py --config ../../configs/southernOcean_CRUSOE.toml --max-cruises 20 --out-dir /tmp/test/` 
+Example: `python create_L2_resampled_masked_socat.py --config ../../configs/southernOcean_PRIMS.toml --max-cruises 20 --out-dir /tmp/test/` 
 
 `python create_L3_gridded_bgcArgo.py --config ../../configs/example.toml --years 2020 --max-profiles 200 --out-dir /tmp/test/` 
 
@@ -64,7 +64,7 @@ In a notebook, `pipeline.load()` gives the same paths without writing anything:
 ```python
 from argoclare import pipeline
 
-run = pipeline.load('configs/southernOcean_CRUSOE.toml')
+run = pipeline.load('configs/southernOcean_PRIMS.toml')
 run.status()  # every [files] entry and whether it exists
 coreINDEX = run.open('L3_index', 'core')
 bgcL1 = run.open('L1', 'bgc', yr=2018)

@@ -4,7 +4,7 @@ Same steps as 0.3_coreArgo_processing.ipynb and 0.4_bgcArgo_processing.ipynb ("B
 interpolation, bathymetry"):
     1. Read the L1 csv from create_L1_QC_argo.py and take the first non-null value of each
        variable per profid (the surfacemost QC'ed observation)
-    2. Look up the nearest elevation in [files] bathy (CRUSOE: GEBCO 2024 sub-ice topography)
+    2. Look up the nearest elevation in [files] bathy (PRIMS: GEBCO 2024 sub-ice topography)
        for each profile and keep profiles where elevation < [L2] bathy_lim, with argoclare's
        get_bathymetry_DS()
     3. Drop the T/S/P QC flags and errors, and save as a Dataset along profid

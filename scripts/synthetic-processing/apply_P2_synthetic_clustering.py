@@ -27,7 +27,7 @@ Reads [files] P2_finder, P1_bgc and P1_socat, and writes [files] P2_syn_trainval
 parameters, inputs and counts in df.attrs), the training data for regression-input-prep.py.
 
 Usage:
-    python apply_P2_synthetic_clustering.py --config ../../configs/synthetic_CRUSOE.toml
+    python apply_P2_synthetic_clustering.py --config ../../configs/synthetic_PRIMS.toml
 """
 
 import os

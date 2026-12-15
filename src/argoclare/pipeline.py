@@ -33,7 +33,7 @@ Safeguards:
 
 In a notebook:
     from argoclare import pipeline
-    run = pipeline.load('configs/southernOcean_CRUSOE.toml')
+    run = pipeline.load('configs/southernOcean_PRIMS.toml')
     run.status()                                  # every [files] entry and whether it exists
     coreINDEX = run.open('L3_index', 'core')
     p2 = run.open('P2_trainval', pcm='pc8_gmm6_dbar500')

@@ -6,11 +6,11 @@ Each output has the same layout as its real-data equivalent, so the shared code
 and the SOCAT colocation in `data-processing/create_P1_socat_features.py`) runs on it unchanged.
 Replaces notebooks 4.2, 4.4 and the synthetic float part of 4.3.
 
-Every script takes `--config configs/synthetic_CRUSOE.toml`, which lists the synthetic inputs and
+Every script takes `--config configs/synthetic_PRIMS.toml`, which lists the synthetic inputs and
 outputs (and the real files the synthetic floats are matched to). Run in order, from `PKG-argo-clare/scripts/`:
 
 ```bash
-C=../configs/synthetic_CRUSOE.toml
+C=../configs/synthetic_PRIMS.toml
 python synthetic-processing/create_L3_synthetic_argo.py --config $C        # L3_data, L3_index (core, bgc)
 python synthetic-processing/create_P1_synthetic_features.py --config $C    # P1_bgc, P1_core
 python synthetic-processing/create_P1_synthetic_socat.py --config $C       # P1_socat

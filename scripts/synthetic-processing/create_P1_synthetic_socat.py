@@ -23,7 +23,7 @@ Reads [files] syn_socat and the synthetic L3 core + bgc files, and writes [files
 netcdf along 'sample' (longitude -180 to 180; platform 'synSOCAT').
 
 Usage:
-    python create_P1_synthetic_socat.py --config ../../configs/synthetic_CRUSOE.toml
+    python create_P1_synthetic_socat.py --config ../../configs/synthetic_PRIMS.toml
 """
 
 import os

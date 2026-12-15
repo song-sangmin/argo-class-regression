@@ -1,12 +1,12 @@
-# Full CRUSOE workflow
+# Full PRIMS workflow
 
 Run from `scripts/`. Every step reads its settings and files from
-`configs/southernOcean_CRUSOE.toml`, which points at the files currently in use, so each command
+`configs/southernOcean_PRIMS.toml`, which points at the files currently in use, so each command
 stops at the first output that already exists. Pass `--overwrite` to regenerate a stage in place,
 or copy the config with a new `[run] name` to build a separate run.
 
 ```bash
-C=../configs/southernOcean_CRUSOE.toml
+C=../configs/southernOcean_PRIMS.toml
 
 # L0-L3 floats
 python data-processing/create_L0_raw_argo.py  --config $C --datasets core         # GDAC snapshot (/Volumes/ocean-repo)
@@ -30,18 +30,18 @@ python regression/regression-input-prep.py --config $C       # trainval 2014-202
 
 # Model optimization on NERSC (model-optimization/README.md); the sbatch scripts set ARGOCLARE_MACHINE=nersc
 cd model-optimization
-sbatch -J RFR_full submit_nested_cv.sbatch RFR rfr_full --config ../../configs/southernOcean_CRUSOE.toml
-sbatch -J app_RFR_core submit_model_application.sbatch --config ../../configs/southernOcean_CRUSOE.toml   # final models, core predictions, 2024 test
+sbatch -J RFR_full submit_nested_cv.sbatch RFR rfr_full --config ../../configs/southernOcean_PRIMS.toml
+sbatch -J app_RFR_core submit_model_application.sbatch --config ../../configs/southernOcean_PRIMS.toml   # final models, core predictions, 2024 test
 ```
 
 **With pixi tasks.** Run from the repo root (not `scripts/`). The tasks take the config and datasets as
 arguments, in that order (`pixi run <task> [config] [datasets]`). Each data step runs with
 `--skip-existing`, so it skips outputs that already exist instead of stopping at the first one, and a
-rerun picks up where the last one stopped. The CRUSOE-specific P1 steps (MBL, SOCAT and SOCCOM) have no
+rerun picks up where the last one stopped. The PRIMS-specific P1 steps (MBL, SOCAT and SOCCOM) have no
 tasks, so they stay as `python` calls.
 
 ```bash
-C=configs/southernOcean_CRUSOE.toml
+C=configs/southernOcean_PRIMS.toml
 
 # L0-L3 floats: L0, L1 and L2 for each dataset, then L3 core and bgc
 pixi run float-import $C "core bgc"
@@ -98,4 +98,4 @@ Subsets for testing: `--years 2020`, `--floats <wmo ...>` (L1), `--max-profiles 
 `--max-samples N` (P1 SOCCOM/SOCAT), `--max-cruises N` (SOCAT L2), with `--out-dir /tmp/test/` so
 the outputs do not go to the configured paths.
 
-The synthetic (E3SM) run uses `configs/synthetic_CRUSOE.toml`; see `synthetic-processing/README.md`.
+The synthetic (E3SM) run uses `configs/synthetic_PRIMS.toml`; see `synthetic-processing/README.md`.

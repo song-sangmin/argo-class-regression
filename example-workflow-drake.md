@@ -392,5 +392,5 @@ its current partitions, storage and scratch-cleaning rules.
   to every P2, regression and model step; each clustering gets its own folder
   (see `scripts/clustering/README.md`).
 - **Another computer or a cluster:** see section 6.
-- **The full Southern Ocean (CRUSOE) setup** (SOCCOM and SOCAT training data, pCO2 target) is in
-  `configs/southernOcean_CRUSOE.toml` and `full-crusoe-worfklow.md`.
+- **The full Southern Ocean (PRIMS) setup** (SOCCOM and SOCAT training data, pCO2 target) is in
+  `configs/southernOcean_PRIMS.toml` and `full-prims-workflow.md`.

@@ -2,7 +2,7 @@
 
 Same model as 2.1_PCM_fit_coreArgo_2014-2024.ipynb (argoclare pcm.run_pca_and_gmm), with
 three changes (see notes below):
-    1. Read CT and SA from the [files] L3_data of each [P2] fit_datasets (CRUSOE: core, bgc)
+    1. Read CT and SA from the [files] L3_data of each [P2] fit_datasets (PRIMS: core, bgc)
        at pressure levels < dbar_limit only, and keep profiles with CT and SA at every one of
        those levels (the profiles run_pca_and_gmm() keeps). A profid in several datasets is
        taken from the first.
@@ -27,8 +27,8 @@ Writes:
         and the class mapping, to classify other profiles later
 
 Usage:
-    python fit_argo_clustering.py --config ../../configs/southernOcean_CRUSOE.toml       # pc8_gmm6_dbar500
-    python fit_argo_clustering.py --config ../../configs/southernOcean_CRUSOE.toml --n-gmm 7 --dbar-limit 900
+    python fit_argo_clustering.py --config ../../configs/southernOcean_PRIMS.toml       # pc8_gmm6_dbar500
+    python fit_argo_clustering.py --config ../../configs/southernOcean_PRIMS.toml --n-gmm 7 --dbar-limit 900
     python fit_argo_clustering.py --config ../../configs/example.toml --exclude-years 2020 --save-model
 """
 

@@ -67,7 +67,7 @@ cv_type` sets what a held-out piece is, for both `run_dask_nested_cv.py` and
 
 | `cv_type` | Held out together | Use when |
 |---|---|---|
-| `platform` | whole floats (and whole SOCAT cruises) | the default for CRUSOE; needs many floats in every cluster |
+| `platform` | whole floats (and whole SOCAT cruises) | the default for PRIMS; needs many floats in every cluster |
 | `profile` | whole profiles (with depth-resolved data, all depths of a profile stay together) | small examples with few floats |
 | `kmeans` | whole regions (k-means on position) | testing how models carry over to unsampled areas |
 

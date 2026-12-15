@@ -14,7 +14,7 @@ P2_finder and P1_core, and writes [files] P2_core (parquet; run parameters, inpu
 in df.attrs), the application set for regression-input-prep.py.
 
 Usage:
-    python apply_P2_synthetic_synCore_clustering.py --config ../../configs/synthetic_CRUSOE.toml
+    python apply_P2_synthetic_synCore_clustering.py --config ../../configs/synthetic_PRIMS.toml
 """
 
 import os

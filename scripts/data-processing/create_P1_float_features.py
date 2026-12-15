@@ -21,7 +21,7 @@ For each of --datasets (in the order given), years ([P1.<dataset>] years, else [
 processed in parallel. Reads [files] L3_index for the dataset and writes [files] P1_<dataset>,
 one netcdf along profid (longitude -180 to 180), with platform 'coreArgo' or 'bgcArgo'. Every
 input and output is checked before any processing.
-The CRUSOE run uses the SOCCOM surface averages for bgc instead (create_P1_soccom_features.py).
+The PRIMS run uses the SOCCOM surface averages for bgc instead (create_P1_soccom_features.py).
 
 Usage:
     python create_P1_float_features.py --config ../../configs/example.toml --datasets core bgc

@@ -30,7 +30,7 @@ Submit from this folder: the job runs from the folder `sbatch` is called from (o
 With `--config`, the scripts take `--data`, `--application-data`, `--savepath`, `--sea-ice-clusters` and `--drop-features` from the run config. The paths come from the `[machines.nersc]` profile, and the sbatch scripts set `ARGOCLARE_MACHINE=nersc` for you. Sea ice clusters and dropped features come from the `regression_info_<pcm>.json` that `regression-input-prep.py` writes, so copy it to `x_localdata/` along with the csvs. Options you pass yourself still take precedence. Without `--config`, the defaults at the top of each script apply, as before.
 
 ```
-C=../../configs/southernOcean_CRUSOE.toml
+C=../../configs/southernOcean_PRIMS.toml
 sbatch -J RFRcv10x5 submit_nested_cv.sbatch RFR rfr_full --config $C
 sbatch -J RFR_gmm7 submit_nested_cv.sbatch RFR rfr_full --config $C --n-gmm 7     # another clustering (clustering/README.md)
 sbatch -J app_RFR_core submit_model_application.sbatch --config $C
@@ -74,9 +74,9 @@ sbatch -J RFR_noADT  submit_nested_cv.sbatch XGB xgb_full --run-name crusoe_RFR_
 
 MLR benchmark (multiple linear regression, one per cluster): the `mlr` grid is empty, so there is no inner CV (`--n-inner` is ignored) and no `_innerScores` file. Each outer fold model is a plain least-squares fit. Use the same seed and tag as the RFR/ERT/XGB comparison to test on identical folds; `compare_algorithms.py --tag <tag> --algorithms RFR ERT XGB MLR` then includes it.
 ```
-sbatch -J MLR_cmp20261102 -t 00:15:00 submit_nested_cv.sbatch MLR mlr --config ../../configs/southernOcean_CRUSOE.toml \
+sbatch -J MLR_cmp20261102 -t 00:15:00 submit_nested_cv.sbatch MLR mlr --config ../../configs/southernOcean_PRIMS.toml \
     --seed 42 --run-name crusoe_MLR_mlr_cmp20261102
-sbatch -J app_MLR submit_model_application.sbatch --config ../../configs/southernOcean_CRUSOE.toml \
+sbatch -J app_MLR submit_model_application.sbatch --config ../../configs/southernOcean_PRIMS.toml \
     --algorithm MLR --grid mlr --run-name crusoe_MLR_application
 ```
 
@@ -95,7 +95,7 @@ No algorithm comparison here. Reuse the `bestAlgorithms.json` from the real-worl
 
 With the synthetic run config, the synthetic files, sea ice cluster 6 and `--drop-features adt` are all set:
 ```
-sbatch -J app_synthetic submit_model_application.sbatch --config ../../configs/synthetic_CRUSOE.toml \
+sbatch -J app_synthetic submit_model_application.sbatch --config ../../configs/synthetic_PRIMS.toml \
     --cluster-models /pscratch/sd/s/sangsong/argoclare_runs/results/cmp20261015_bestAlgorithms.json \
     --run-name crusoe_synthetic_application_cmp20261017
 ```
@@ -165,4 +165,4 @@ sbatch -J app_cmp20261015 submit_model_application.sbatch \
 
 Without `--cluster-models`, `run_model_application.py` uses the `CLUSTER_MODELS` dict at the top of the script. By default the calibration coefficients come from `procedures_application_test.py`: fitted on the final models' predictions on all trainval (in-sample, also written to `_trainvalPredictions`). `--calibration oof` uses `procedures_application.py` instead, fitted on out-of-fold predictions within trainval. The run description records which one was used. Add `--save-models` to also pickle the fitted models.
 
-**Test set.** With `--test-data <csv>` (or `--config` and a `[files] model_test` or else `reg_test` that exists), the application also evaluates the same final models on held-out samples, e.g. the CRUSOE 2024 test year. It writes `<run name>_testPredictions_acc<date>.csv` and `_testMetrics_acc<date>.csv` (RMSE, MAE and bias, overall and by cluster, uncalibrated and calibrated), and the run description gets `N_TEST`, `TEST_RMSE` and `TEST_MAE`. The test set is never used for tuning or calibration. `--no-test` skips it. `regression-input-prep.py` writes the test csv when `[regression] test_years` is set; copy it to `x_localdata/` on NERSC with the other csvs. To test on more than the `test_years` samples (e.g. adding GLODAP), set `[files] model_test` to the larger csv; `reg_test` stays the regression-input-prep.py output, so rerunning prep does not overwrite it.
+**Test set.** With `--test-data <csv>` (or `--config` and a `[files] model_test` or else `reg_test` that exists), the application also evaluates the same final models on held-out samples, e.g. the PRIMS 2024 test year. It writes `<run name>_testPredictions_acc<date>.csv` and `_testMetrics_acc<date>.csv` (RMSE, MAE and bias, overall and by cluster, uncalibrated and calibrated), and the run description gets `N_TEST`, `TEST_RMSE` and `TEST_MAE`. The test set is never used for tuning or calibration. `--no-test` skips it. `regression-input-prep.py` writes the test csv when `[regression] test_years` is set; copy it to `x_localdata/` on NERSC with the other csvs. To test on more than the `test_years` samples (e.g. adding GLODAP), set `[files] model_test` to the larger csv; `reg_test` stays the regression-input-prep.py output, so rerunning prep does not overwrite it.

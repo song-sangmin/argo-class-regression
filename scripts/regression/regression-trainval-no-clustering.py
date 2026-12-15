@@ -15,7 +15,7 @@ explicitly (--sea-ice-clusters 1 to use it everywhere, or --drop-features sea_ic
 --config would otherwise take the clustered run's sea ice clusters.
 
 Usage:
-    python regression-trainval-no-clustering.py --config ../../configs/southernOcean_CRUSOE.toml
+    python regression-trainval-no-clustering.py --config ../../configs/southernOcean_PRIMS.toml
 """
 
 import importlib.util

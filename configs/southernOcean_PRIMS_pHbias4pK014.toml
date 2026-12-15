@@ -1,4 +1,4 @@
-# CRUSOE Southern Ocean dataset (2014-2024): the settings and files currently in use.
+# PRIMS Southern Ocean dataset (2014-2024): the settings and files currently in use.
 #
 # Every [files] entry for L0-P1 and for the pc8_gmm6_dbar500 clustering ([files.pc8_gmm6_dbar500])
 # points at an existing file, so nothing is moved or renamed. Rerunning a stage with this config
@@ -16,9 +16,9 @@
 # regression inputs now go to *_max350km folders
 
 [run]
-name = "southernOcean_CRUSOE_pHbias4pK014"
+name = "southernOcean_PRIMS_pHbias4pK014"
 data_root = "/Users/sangminsong/Documents/PROJECTS-PYTHON/CRUSOE-SOCarbon/x_localdata"
-run_dir = "{data_root}/runs/southernOcean_CRUSOE_pHbias4pK014"
+run_dir = "{data_root}/runs/southernOcean_CRUSOE_pHbias4pK014"   # folder keeps the old project name (CRUSOE)
 years = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
 ref_time = "2014-01-01"            # origin of linear_time / yearday (days)
 
@@ -81,7 +81,7 @@ n_jobs = 4
 [P1.core]                          # create_P1_float_features.py --datasets core
 years = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
 
-[P1.soccom]                        # create_P1_soccom_features.py (CRUSOE uses SOCCOM, not P1 bgc floats)
+[P1.soccom]                        # create_P1_soccom_features.py (PRIMS uses SOCCOM, not P1 bgc floats)
 depth = 5                          # SOCCOM averaging depth in the file names (m)
 pco2_var = "pCO2_pHbias4_pK014"
 match_hours = 1

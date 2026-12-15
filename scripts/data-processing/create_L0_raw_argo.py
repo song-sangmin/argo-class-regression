@@ -10,7 +10,7 @@ and QC flags; QC is applied in create_L1_QC_argo.py) over the [region] box and p
 Writes [files] L0_profiles (netcdf) and L0_index (csv) for each year and each of --datasets
 (in the order given; every output is checked before the first download).
 
-CRUSOE files (configs/southernOcean_CRUSOE.toml):
+PRIMS files (configs/southernOcean_PRIMS.toml):
     core: GDAC January 2025 snapshot, accessed 20250207 (~1 hr per year)
     bgc:  ERDDAP, accessed 20250219 (~40 min per year)
 To use the local GDAC, the index .txt files had to be copied out of the "dac" folder into

@@ -1,7 +1,7 @@
 """Create the regression inputs for model-optimization/: the combined training/validation csv
 and the application csv, from the P2 datasets of one clustering.
 
-Reads the [regression] train P2 datasets (CRUSOE: soccom, socat; from clustering/apply_P2_classes.py)
+Reads the [regression] train P2 datasets (PRIMS: soccom, socat; from clustering/apply_P2_classes.py)
 and the application P2 dataset (core), and:
     1. Combines the train datasets (in the order given) and splits them by year into
        trainval_years and test_years, written as [files] P2_trainval and P2_test (parquet,
@@ -42,10 +42,10 @@ With --from-splits, steps 1-2 are skipped: the csvs are made from the existing [
 P2_test and P2_application, and csvs that already exist are kept (e.g. to add a missing reg_test).
 
 Usage:
-    python regression-input-prep.py --config ../../configs/southernOcean_CRUSOE.toml
-    python regression-input-prep.py --config ../../configs/southernOcean_CRUSOE.toml --n-gmm 7
-    python regression-input-prep.py --config ../../configs/synthetic_CRUSOE.toml
-    python regression-input-prep.py --config ../../configs/southernOcean_CRUSOE.toml --from-splits
+    python regression-input-prep.py --config ../../configs/southernOcean_PRIMS.toml
+    python regression-input-prep.py --config ../../configs/southernOcean_PRIMS.toml --n-gmm 7
+    python regression-input-prep.py --config ../../configs/synthetic_PRIMS.toml
+    python regression-input-prep.py --config ../../configs/southernOcean_PRIMS.toml --from-splits
     python regression-input-prep.py --config ../../configs/example_atlantic_depth.toml
 """
 

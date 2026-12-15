@@ -13,7 +13,7 @@
 #
 # Usage (from scripts/model-optimization in the repo, e.g. on NERSC
 #   /global/cfs/cdirs/m4839/sangsong/github-repos/argo-class-regression/scripts/model-optimization):
-#   sbatch -J RFR_fullcal submit_full_cv.sbatch RFR rfr_full --seed 42 --config ../../configs/southernOcean_CRUSOE.toml
+#   sbatch -J RFR_fullcal submit_full_cv.sbatch RFR rfr_full --seed 42 --config ../../configs/southernOcean_PRIMS.toml
 #   sbatch -J XGB_fullcal -t 02:00:00 submit_full_cv.sbatch XGB xgb_full
 #
 # Anything after the grid name is passed on to run_full_cv.py, e.g. a quick test:

@@ -31,7 +31,7 @@ Evaluations:
 Writes the tables and the test/application predictions to --out-dir.
 
 Usage:
-    python compare_geospatial_features.py --config ../../configs/southernOcean_CRUSOE.toml \\
+    python compare_geospatial_features.py --config ../../configs/southernOcean_PRIMS.toml \\
         --test .../combined_test_bgc_socat_glodap_pc8_gmm6_dbar500.csv --out-dir .../geospatial_check
 """
 

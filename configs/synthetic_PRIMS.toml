@@ -1,24 +1,24 @@
-# CRUSOE synthetic (E3SM) run: synthetic floats following the real core and SOCCOM WMOs, and
+# PRIMS synthetic (E3SM) run: synthetic floats following the real core and SOCCOM WMOs, and
 # synthetic SOCAT at the real SOCAT samples (scripts/synthetic-processing/README.md).
 #
 # Its L3, P1 and P2 files take the place of the real ones, so the shared scripts
 # (clustering/fit_argo_clustering.py, regression/regression-input-prep.py, model-optimization)
-# run on it unchanged with --config configs/synthetic_CRUSOE.toml. Every [files] entry for the
+# run on it unchanged with --config configs/synthetic_PRIMS.toml. Every [files] entry for the
 # pc8_gmm6_dbar500 clustering points at an existing file; rerunning a stage stops at the first
 # output that already exists, unless --overwrite is passed.
 #
 # 2026-11-12: synthetic SOCAT matchups limited to km_sep <= 350 km, with a +-14 day fallback
-# ([P1.socat]), as in southernOcean_CRUSOE_pHbias4pK014.toml. P1_socat, P2_syn_trainval and the
+# ([P1.socat]), as in southernOcean_PRIMS_pHbias4pK014.toml. P1_socat, P2_syn_trainval and the
 # regression inputs now go to new *_max350km files and folders; the Oct 16-17 files are kept (paths
 # in the comments next to each entry).
 #
 # 2026-11-12: regression samples limited to 35-70S ([regression] lat_range), as in
-# southernOcean_CRUSOE_pHbias4pK014.toml; the P2 splits and regression inputs go to *_max350km.
+# southernOcean_PRIMS_pHbias4pK014.toml; the P2 splits and regression inputs go to *_max350km.
 
 [run]
-name = "synthetic_CRUSOE"
+name = "synthetic_PRIMS"
 data_root = "/Users/sangminsong/Documents/PROJECTS-PYTHON/CRUSOE-SOCarbon/x_localdata"
-run_dir = "{data_root}/runs/synthetic_CRUSOE"
+run_dir = "{data_root}/runs/synthetic_CRUSOE"   # folder keeps the old project name (CRUSOE)
 years = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
 ref_time = "2014-01-01"
 

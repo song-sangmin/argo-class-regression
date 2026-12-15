@@ -4,7 +4,7 @@ Same steps as 0.3_coreArgo_processing.ipynb and 0.4_bgcArgo_processing.ipynb (se
     1. Open the L0 profiles from create_L0_raw_argo.py (0.2_argopy_import.ipynb)
     2. Per float, rename the *_ADJUSTED variables, add profid (wmoid + 'cyc' + cycle number)
        and SA, CT, sigma0, spice (gsw) with argoclare's process_argo_float()
-    3. Keep observations with QC flags in [L1] use_flags (CRUSOE: 1, 2, 5, 8) with argoclare's
+    3. Keep observations with QC flags in [L1] use_flags (PRIMS: 1, 2, 5, 8) with argoclare's
        filter_qc_flags(), on
           core: [L1] core_qc_vars (temperature, salinity, pressure, time, position)
           bgc:  the same plus [L1] bgc_qc_vars (pH). Oxygen is kept with its QC flag but not

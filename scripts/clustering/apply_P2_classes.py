@@ -25,8 +25,8 @@ order given; every input and output is checked first), one parquet file with one
 
 Usage:
     python apply_P2_classes.py --config ../../configs/example.toml --datasets core bgc
-    python apply_P2_classes.py --config ../../configs/southernOcean_CRUSOE.toml --datasets soccom socat core
-    python apply_P2_classes.py --config ../../configs/southernOcean_CRUSOE.toml --datasets core --n-gmm 7   # another fit
+    python apply_P2_classes.py --config ../../configs/southernOcean_PRIMS.toml --datasets soccom socat core
+    python apply_P2_classes.py --config ../../configs/southernOcean_PRIMS.toml --datasets core --n-gmm 7   # another fit
 """
 
 import os

@@ -6,7 +6,7 @@ Replaces the feature steps of 1.2_P1_bgcArgo_feature_prep.ipynb, one row per SOC
        in the [region] box during the run years ([P1.soccom] years, else [run] years). Samples
        without a time or position are dropped (printed).
     2. Rename with argoclare's process_soccom_20m_averages() and set
-       pco2_ocean = [P1.soccom] pco2_var (CRUSOE: pCO2_pHbias5_pK01)
+       pco2_ocean = [P1.soccom] pco2_var (PRIMS: pCO2_pHbias5_pK01)
     3. Add the same features as the core P1 dataset with p1_features.add_all_features(), from
        the sample's own time, position, CT, SA and mld; then delta_pco2 = pco2_ocean - pco2_atmos
        (so ERA5 sea level pressure and MBL CO2 are always needed)
@@ -16,12 +16,12 @@ Replaces the feature steps of 1.2_P1_bgcArgo_feature_prep.ipynb, one row per SOC
        samples are dropped in P2, when every training sample must have a class.
 prof_datetag (wmoid_YYYYMMDDHH) is kept from the SOCCOM sample time.
 Writes [files] P1_soccom, one netcdf along 'sample' (longitude -180 to 180), with platform
-'bgcArgo'. This is the CRUSOE training data; create_P1_float_features.py --datasets bgc makes
+'bgcArgo'. This is the PRIMS training data; create_P1_float_features.py --datasets bgc makes
 the general P1 for BGC float profiles.
 
 Usage:
-    python create_P1_soccom_features.py --config ../../configs/southernOcean_CRUSOE.toml
-    python create_P1_soccom_features.py --config ../../configs/southernOcean_CRUSOE.toml --years 2020 --max-samples 300 --out-dir /tmp/test/
+    python create_P1_soccom_features.py --config ../../configs/southernOcean_PRIMS.toml
+    python create_P1_soccom_features.py --config ../../configs/southernOcean_PRIMS.toml --years 2020 --max-samples 300 --out-dir /tmp/test/
 """
 
 import os

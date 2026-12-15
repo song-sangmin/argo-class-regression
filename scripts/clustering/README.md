@@ -21,7 +21,7 @@ settings are in the config's `[P2]` table, and the regression settings are in `[
   `model-optimization/` reads. The sea ice clusters and the features go to `reg_info`, so
   `run_dask_nested_cv.py --config` picks them up without `--sea-ice-clusters`.
 
-## Example (Drake Passage) and CRUSOE
+## Example (Drake Passage) and PRIMS
 
 ```bash
 cd scripts
@@ -31,14 +31,14 @@ python clustering/fit_argo_clustering.py --config $C
 python clustering/apply_P2_classes.py --config $C --datasets core bgc
 python regression/regression-input-prep.py --config $C       # trains on bgc (target pH), applies to core
 
-# CRUSOE: train on SOCCOM + SOCAT, apply to core
-C=../configs/southernOcean_CRUSOE.toml
+# PRIMS: train on SOCCOM + SOCAT, apply to core
+C=../configs/southernOcean_PRIMS.toml
 python clustering/fit_argo_clustering.py --config $C
 python clustering/apply_P2_classes.py --config $C --datasets soccom socat core
 python regression/regression-input-prep.py --config $C
 ```
 
-For CRUSOE, these steps reproduce the `pc8_gmm6_dbar500` files in use exactly (checked on 2026-10-21):
+For PRIMS, these steps reproduce the `pc8_gmm6_dbar500` files in use exactly (checked on 2026-10-21):
 the PCM_finder, the P2 combined trainval/test and core application parquet files, and both
 regression-input csvs (byte for byte). Those files are listed in `[files.pc8_gmm6_dbar500]`, so a
 rerun stops before overwriting them unless `--overwrite` is passed.
@@ -47,7 +47,7 @@ rerun stops before overwriting them unless `--overwrite` is passed.
 
 L0 to P1 do not depend on the clustering, so a new fit does not rerun the data processing. The
 clustering options make a tag, `{pcm}`, such as `pc8_gmm6_dbar500`. Each fit's files go to their
-own folder (`P2-clustered/<pcm>/` for CRUSOE, `<run_dir>/P2/<pcm>/` by default), so fits sit side by
+own folder (`P2-clustered/<pcm>/` for PRIMS, `<run_dir>/P2/<pcm>/` by default), so fits sit side by
 side and never overwrite each other.
 
 You can change a fit in two ways:
@@ -83,7 +83,7 @@ To see what exists for a clustering, from Python:
 ```python
 from argoclare import pipeline
 
-run = pipeline.load('configs/southernOcean_CRUSOE.toml', n_gmm=7)
+run = pipeline.load('configs/southernOcean_PRIMS.toml', n_gmm=7)
 run.status()  # every [files] entry for pc8_gmm7_dbar500, and whether it exists
 finder = run.open('P2_finder')
 ```
@@ -99,5 +99,5 @@ export ARGOCLARE_MACHINE=nersc     # e.g. in ~/.bashrc on Perlmutter, or in the 
 ```
 
 The config file is the same on both machines, so the run folder's `config.toml` matches either
-way. `southernOcean_CRUSOE.toml` and `synthetic_CRUSOE.toml` have a `nersc` profile that points at
+way. `southernOcean_PRIMS.toml` and `synthetic_PRIMS.toml` have a `nersc` profile that points at
 the regression inputs copied to the repo checkout and at the results folder on pscratch.

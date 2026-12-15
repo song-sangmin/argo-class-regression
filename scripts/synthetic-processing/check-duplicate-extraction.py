@@ -17,8 +17,8 @@ Without --overwrite the counts are printed and nothing is written; with it, both
 duplicates_removed (so a rerun on cleaned files keeps the earlier counts).
 
 Usage:
-    python check-duplicate-extraction.py --config ../../configs/synthetic_CRUSOE.toml
-    python check-duplicate-extraction.py --config ../../configs/synthetic_CRUSOE.toml --overwrite
+    python check-duplicate-extraction.py --config ../../configs/synthetic_PRIMS.toml
+    python check-duplicate-extraction.py --config ../../configs/synthetic_PRIMS.toml --overwrite
 """
 
 import json

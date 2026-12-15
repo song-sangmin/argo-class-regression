@@ -12,7 +12,7 @@ Reads [files] L3_index for bgc and core, and writes netcdfs along profid (longit
     [files] P1_core  (platform 'synCoreArgo')
 
 Usage:
-    python create_P1_synthetic_features.py --config ../../configs/synthetic_CRUSOE.toml
+    python create_P1_synthetic_features.py --config ../../configs/synthetic_PRIMS.toml
 """
 
 import os
